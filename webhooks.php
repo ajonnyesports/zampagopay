@@ -1,0 +1,5 @@
+<?php require 'app.php'; head('Webhooks'); ?>
+<?php $rows = q("SELECT * FROM orders WHERE user_id=? AND status='paid' ORDER BY created DESC LIMIT 50", [$u['id']])->fetchAll(); ?>
+<?php if (!$u['webhook']): ?><p class="panel">No webhook URL saved. <a href="settings.php">Add one in Settings</a></p><?php endif ?>
+<div class="panel scroll"><table><thead><tr><th>Order<th>Response<th>Attempts<th>Last sent<th>Action</tr></thead><tbody><?php foreach ($rows as $o): ?><tr><td><?=e($o['ref'])?><td><span class="tag <?=$o['wh_ok']?'paid':''?>"><?=$o['wh_ok']===null?'Not sent':($o['wh_ok']?'Delivered ':'Failed ').(int)$o['wh_code']?></span><td><?=(int)$o['wh_tries']?><td><?=$o['wh_at']?date('d M, H:i', $o['wh_at']):''?><td><?php if ($u['webhook']): ?><form method="post"><?=csrf_field()?><input type="hidden" name="id" value="<?=e($o['id'])?>"><button name="do" value="resend">Send again</button></form><?php endif ?></tr><?php endforeach ?></tbody></table><?php if (!$rows): ?><p class="muted">Paid orders will appear here.</p><?php endif ?></div>
+<?php foot();

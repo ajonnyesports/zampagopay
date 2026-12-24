@@ -1,0 +1,5 @@
+<?php require 'app.php'; head('Developers'); ?>
+<section class="panel"><h2>API keys</h2><p>API key<code><?=e($u['api_key'])?></code></p><p>Webhook secret<code><?=e($u['secret'])?></code></p><p>Test key (no real money)<code>test_<?=e($u['api_key'])?></code></p><p>Test webhooks are signed with <code>test_</code> + your webhook secret.</p><form method="post"><?=csrf_field()?><button class="alt" name="do" value="regen" onclick="return confirm('The old API key will stop working. Continue?')">Make new keys</button></form></section>
+<section class="panel"><h2>Endpoints</h2><p>Create order<code>POST <?=e(BASE_URL)?>/api.php?action=create</code></p><p>Check status<code>GET <?=e(BASE_URL)?>/api.php?action=status&amp;id=ORDER_ID</code></p><a href="docs.php">Read the API docs</a></section>
+<?php if ($u['id']==1 && APP_KEY !== 'CHANGE-THIS-to-a-long-random-string'): ?><section class="panel"><h2>Cron URL (run every minute)</h2><code><?=e(BASE_URL.'/cron.php?key='.hash_hmac('sha256','cron',APP_KEY))?></code></section><?php endif ?>
+<?php foot();

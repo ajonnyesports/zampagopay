@@ -1,0 +1,5 @@
+<?php require 'lib.php'; ?><!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1b33"><link rel="manifest" href="manifest.json"><title>API docs - AJonny Pay</title><link rel="stylesheet" href="style.css?v=5">
+<main><h1>API docs</h1><p><a href="index.php">Back</a></p>
+<section class="card"><h2>Create order</h2><code>curl -X POST "<?=e(BASE_URL)?>/api.php?action=create" -H "X-Api-Key: YOUR_KEY" -H "Content-Type: application/json" -d '{"amount":199,"order_id":"INV1","redirect_url":"https://example.com/thanks"}'</code><p>Optional fields: customer_mobile, remark. The response has payment_url. Send your customer there.</p></section>
+<section class="card"><h2>Check status</h2><code>curl "<?=e(BASE_URL)?>/api.php?action=status&amp;id=INV1" -H "X-Api-Key: YOUR_KEY"</code></section>
+<section class="card"><h2>Verify webhook</h2><code>$body = file_get_contents('php://input');<br>$sig = hash_hmac('sha256', $body, 'YOUR_WEBHOOK_SECRET');<br>if (!hash_equals($sig, $_SERVER['HTTP_X_SIGNATURE'] ?? '')) exit(http_response_code(401));</code></section></main>
